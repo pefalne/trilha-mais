@@ -143,7 +143,7 @@ export default function QuizScreen({ topicId, subjectId, questionCount = 10, onF
           <Text style={{ textAlign: 'center', marginBottom: 16 }}>
             Não foi possível carregar as questões.
           </Text>
-          <TouchableOpacity style={st.botao} onPress={onClose}>
+          <TouchableOpacity style={st.botao} onPress={onClose} accessibilityRole="button">
             <Text style={st.botaoTexto}>Voltar</Text>
           </TouchableOpacity>
         </View>
@@ -177,10 +177,10 @@ export default function QuizScreen({ topicId, subjectId, questionCount = 10, onF
             );
           })}
 
-          <TouchableOpacity style={st.botao} onPress={onClose}>
+          <TouchableOpacity style={st.botao} onPress={onClose} accessibilityRole="button">
             <Text style={st.botaoTexto}>Concluir</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={st.botaoSec} onPress={refazer}>
+          <TouchableOpacity style={st.botaoSec} onPress={refazer} accessibilityRole="button">
             <Text style={st.botaoSecTexto}>Refazer quiz</Text>
           </TouchableOpacity>
         </ScrollView>
@@ -193,7 +193,7 @@ export default function QuizScreen({ topicId, subjectId, questionCount = 10, onF
     <SafeAreaView style={st.tela}>
       <View style={st.topo}>
         {onClose && (
-          <TouchableOpacity onPress={onClose} accessibilityLabel="Sair do quiz">
+          <TouchableOpacity onPress={onClose} accessibilityRole="button" accessibilityLabel="Sair do quiz">
             <Text style={st.fechar}>✕</Text>
           </TouchableOpacity>
         )}
@@ -230,6 +230,9 @@ export default function QuizScreen({ topicId, subjectId, questionCount = 10, onF
           style={[st.navBtn, primeira && st.off]}
           disabled={primeira}
           onPress={() => setIndice((i) => i - 1)}
+          accessibilityRole="button"
+          accessibilityLabel="Questão anterior"
+          accessibilityState={{ disabled: primeira }}
         >
           <Text style={st.navTexto}>Anterior</Text>
         </TouchableOpacity>
@@ -239,11 +242,18 @@ export default function QuizScreen({ topicId, subjectId, questionCount = 10, onF
             style={[st.navBtn, st.navPrimario, enviando && st.off]}
             onPress={finalizar}
             disabled={enviando}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: enviando, busy: enviando }}
           >
             <Text style={st.navTextoPrim}>{enviando ? 'Enviando...' : 'Finalizar'}</Text>
           </TouchableOpacity>
         ) : (
-          <TouchableOpacity style={[st.navBtn, st.navPrimario]} onPress={() => setIndice((i) => i + 1)}>
+          <TouchableOpacity
+            style={[st.navBtn, st.navPrimario]}
+            onPress={() => setIndice((i) => i + 1)}
+            accessibilityRole="button"
+            accessibilityLabel="Próxima questão"
+          >
             <Text style={st.navTextoPrim}>Próxima</Text>
           </TouchableOpacity>
         )}
