@@ -79,6 +79,9 @@ export default function LoginScreen() {
                 style={styles.input}
                 placeholder="seu@email.com"
                 placeholderTextColor="#A0AEC0"
+                accessibilityLabel="E-mail"
+                autoComplete="email"
+                textContentType="emailAddress"
                 keyboardType="email-address"
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -94,6 +97,9 @@ export default function LoginScreen() {
                 style={styles.input}
                 placeholder="••••••••"
                 placeholderTextColor="#A0AEC0"
+                accessibilityLabel="Senha"
+                autoComplete="password"
+                textContentType="password"
                 secureTextEntry
                 value={password}
                 onChangeText={setPassword}
@@ -102,12 +108,17 @@ export default function LoginScreen() {
               />
             </View>
 
-            {erro ? <Text style={styles.erroTexto}>{erro}</Text> : null}
+            {erro ? (
+              <Text style={styles.erroTexto} accessibilityRole="alert" accessibilityLiveRegion="polite">
+                {erro}
+              </Text>
+            ) : null}
 
             {/* Esqueceu a senha */}
             <TouchableOpacity 
               style={styles.forgotPassword} 
               onPress={() => navigation.navigate('RecuperacaoSenha')}
+              accessibilityRole="link"
             >
               <Text style={styles.forgotPasswordText}>Esqueci minha senha</Text>
             </TouchableOpacity>
@@ -118,6 +129,9 @@ export default function LoginScreen() {
               onPress={handleLogin} 
               activeOpacity={0.8}
               disabled={carregando}
+              accessibilityRole="button"
+              accessibilityLabel={carregando ? 'Entrando' : 'Entrar'}
+              accessibilityState={{ disabled: carregando, busy: carregando }}
             >
               {carregando ? (
                 <ActivityIndicator color="#FFFFFF" />
@@ -129,7 +143,7 @@ export default function LoginScreen() {
             {/* Rodapé Cadastro */}
             <View style={styles.footer}>
               <Text style={styles.footerText}>Não tem uma conta? </Text>
-              <TouchableOpacity onPress={() => navigation.navigate('Cadastro')}>
+              <TouchableOpacity onPress={() => navigation.navigate('Cadastro')} accessibilityRole="link">
                 <Text style={styles.registerText}>Criar conta</Text>
               </TouchableOpacity>
             </View>
