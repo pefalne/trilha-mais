@@ -168,6 +168,9 @@ export default function Materias() {
             activeOpacity={0.82}
             onPress={() => navigation.navigate('Materia', materia)}
             onLongPress={() => excluirMateria(materia)}
+            accessibilityRole="button"
+            accessibilityLabel={`${materia.nome}, ${materia.progresso}% concluído`}
+            accessibilityHint="Abre a matéria. Segure para excluir."
           >
             <CardMateria
               materia={{
@@ -189,6 +192,7 @@ export default function Materias() {
           <TouchableOpacity
             style={styles.botaoAcao}
             onPress={fazerQuiz}
+            accessibilityRole="button"
           >
             <Text style={styles.botaoAcaoTexto}>Fazer quiz</Text>
           </TouchableOpacity>
@@ -196,6 +200,7 @@ export default function Materias() {
           <TouchableOpacity
             style={styles.botaoAcao}
             onPress={() => navigation.navigate('ChatIA')}
+            accessibilityRole="button"
           >
             <Text style={styles.botaoAcaoTexto}>Tirar dúvidas com a IA</Text>
           </TouchableOpacity>
@@ -205,6 +210,8 @@ export default function Materias() {
           style={styles.botaoNovaMateria}
           activeOpacity={0.75}
           onPress={() => setModalVisivel(true)}
+          accessibilityRole="button"
+          accessibilityLabel="Nova matéria"
         >
           <Text style={styles.textoNovaMateria}>＋  Nova matéria</Text>
         </TouchableOpacity>
