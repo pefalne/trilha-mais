@@ -157,22 +157,27 @@ export default function ResultadoScreen({ resultado = EXEMPLO, onRefazer, onDese
 
           {/* Botões */}
           {revisao.length > 0 && (
-            <TouchableOpacity style={st.botao} onPress={() => setRevisando((v) => !v)}>
+            <TouchableOpacity
+              style={st.botao}
+              onPress={() => setRevisando((v) => !v)}
+              accessibilityRole="button"
+              accessibilityState={{ expanded: revisando }}
+            >
               <Text style={st.botaoTexto}>{revisando ? 'Ocultar revisão' : 'Revisar respostas'}</Text>
             </TouchableOpacity>
           )}
           {onRefazer && (
-            <TouchableOpacity style={st.botaoSec} onPress={onRefazer}>
+            <TouchableOpacity style={st.botaoSec} onPress={onRefazer} accessibilityRole="button">
               <Text style={st.botaoSecTexto}>Refazer quiz</Text>
             </TouchableOpacity>
           )}
           {onDesempenho && (
-            <TouchableOpacity style={st.botaoSec} onPress={onDesempenho}>
+            <TouchableOpacity style={st.botaoSec} onPress={onDesempenho} accessibilityRole="button">
               <Text style={st.botaoSecTexto}>Ver desempenho geral</Text>
             </TouchableOpacity>
           )}
           {onVoltar && (
-            <TouchableOpacity style={st.botaoSec} onPress={onVoltar}>
+            <TouchableOpacity style={st.botaoSec} onPress={onVoltar} accessibilityRole="button">
               <Text style={st.botaoSecTexto}>Voltar ao início</Text>
             </TouchableOpacity>
           )}
